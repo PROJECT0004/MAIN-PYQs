@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PYQ</title>
+
+<style>
+:root {
+  --bg: #f6f7fb;
+  --card-bg: #ffffff;
+  --sheet-bg: #f6f7fb;
+  --shadow-light: rgba(255,255,255,0.9);
+  --shadow-dark: rgba(0,0,0,0.12);
+  --text: #222;
+}
+
+
+body.dark {
+  --bg: #0f1115;
+  --card-bg: #161a22;
+  --sheet-bg: #161a22;
+  --shadow-light: rgba(255,255,255,0.03);
+  --shadow-dark: rgba(0,0,0,0.9);
+  --text: #f5f7fa;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: radial-gradient(circle at top, #1a1f2b 0%, var(--bg) 40%);
+  color: var(--text);
+  transition: 0.4s;
+}
+
+/* 🌙 Toggle */
+.toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  width: 48px;
+  height: 26px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #ddd, #f5f5f5);
+  cursor: pointer;
+}
+.toggle::after {
+  content: '';
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: white;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: 0.4s;
+}
+body.dark .toggle {
+  background: linear-gradient(145deg, #0b0d12, #1c2230);
+}
+body.dark .toggle::after {
+  transform: translateX(22px);
+  background: #4da3ff;
+}
+
+/* 🎓 Filter */
+.filter-bar {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.filter {
+  flex: 1;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--card-bg);
+  box-shadow:
+    8px 8px 18px var(--shadow-dark),
+    -8px -8px 18px var(--shadow-light);
+}
+
+.filter select {
+  width: 100%;
+  background: transparent;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  outline: none;
+}
+
+/* Layout */
+.container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+/* Card */
+.card {
+  background: var(--card-bg);
+  border-radius: 26px;
+  padding: 22px;
+  height: 240px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow:
+    12px 12px 28px var(--shadow-dark),
+    -12px -12px 28px var(--shadow-light);
+}
+
+/* Progress */
+.progress-track {
+  height: 10px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 10px;
+}
+.progress-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 10px;
+  transition: width 0.6s ease;
+}
+
+/* Bottom area */
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+/* Text above button */
+.card-title {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+
+/* Button */
+.action-btn {
+  width: 150px;
+  height: 34px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 800;
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Avatar */
+.avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+
+/* Themes */
+.blue .progress-fill, .blue .avatar, .blue .action-btn { background: #2ec9f0; }
+.orange .progress-fill, .orange .avatar, .orange .action-btn { background: #ff8c42; }
+.green .progress-fill, .green .avatar, .green .action-btn { background: #27c281; }
+.pink .progress-fill, .pink .avatar, .pink .action-btn { background: #ff5fa2; }
+
+/* Responsive */
+@media (min-width: 600px) {
+  .container { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1024px) {
+  .container { grid-template-columns: repeat(4, 1fr); }
+}
+
+
+/* FOOTER */
+footer{
+  margin-top:40px;
+  padding:26px;
+  background:linear-gradient(135deg,#0e1a25,#142738);
+  text-align:center;
+  border-radius:26px 26px 0 0;
+}
+
+.builder{
+  margin-top:10px;
+  font-weight:700;
+  font-size:14px;
+  letter-spacing:.4px;
+  position:relative;
+  display:inline-block;
+  background:linear-gradient(
+    120deg,
+    var(--accent1),
+    var(--accent2),
+    var(--accent1)
+  );
+  background-size:200% auto;
+  animation:gradientMove 4s linear infinite;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  cursor:default;
+}
+
+
+
+
+
+
+
+.socials{
+  margin-top:18px;
+  display:flex;
+  justify-content:center;
+  gap:22px;
+}
+
+/* Glassmorphism base */
+.socials a{
+  width:46px;
+  height:46px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  color:#fff;
+  font-size:18px;
+  text-decoration:none;
+  backdrop-filter:blur(14px);
+  background:rgba(255,255,255,.12);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.15),
+    0 12px 28px rgba(0,0,0,.35);
+  transition:.4s cubic-bezier(.4,0,.2,1);
+  overflow:hidden;
+}
+
+/* Animated gradient ring */
+.socials a::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius:50%;
+  background:linear-gradient(
+    120deg,
+    var(--accent1),
+    var(--accent2),
+    var(--accent1)
+  );
+  background-size:200% 200%;
+  animation:ringMove 3s linear infinite;
+  z-index:-1;
+}
+
+/* Inner glass layer */
+.socials a::after{
+  content:"";
+  position:absolute;
+  inset:2px;
+  border-radius:50%;
+  background:rgba(20,35,55,.65);
+  z-index:-1;
+}
+
+/* Hover */
+.socials a:hover{
+  transform:translateY(-6px) scale(1.1);
+}
+
+
+/* Animation */
+@keyframes gradientMove{
+  0%{background-position:0% center}
+  100%{background-position:200% center}
+}
+
+
+
+
+
+
+
+
+
+
+/* === SOCIAL ICON IMAGES (INLINE BASE64) === */
+.socials img{
+  width:22px;
+  height:22px;
+  object-fit:contain;
+  z-index:1;
+  transition:.4s ease;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,.45));
+}
+
+/* Platform hover glow */
+.socials a.linkedin:hover img{
+  filter:
+    drop-shadow(0 0 8px rgba(10,102,194,.9))
+    drop-shadow(0 0 16px rgba(10,102,194,.6));
+}
+
+.socials a.instagram:hover img{
+  filter:
+    drop-shadow(0 0 8px rgba(253,29,29,.9))
+    drop-shadow(0 0 16px rgba(193,53,132,.7))
+    drop-shadow(0 0 22px rgba(245,96,64,.6));
+}
+
+/* Slight icon pop on hover */
+.socials a:hover img{
+  transform: scale(1.12);
+}
+
+
+
+
+:root{
+  --accent1:#22d3ee;
+  --accent2:#38bdf8;
+  --glow:rgba(34,211,238,.6);
+}
+
+body.dark{
+  --accent1:#7dd3fc;
+  --accent2:#a78bfa;
+  --glow:rgba(167,139,250,.7);
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+<div class="toggle" id="toggle"></div>
+
+<!-- 🎓 FILTER -->
+<div class="filter-bar">
+  <div class="filter">
+    <select id="yearFilter">
+      <option value="all">All Years</option>
+    
+    </select>
+  </div>
+  <div class="filter">
+    <select id="semFilter">
+      <option value="all">All Semesters
+            <option value="all">All Semesters</option>
+      <option value="1">Semester 1</option>
+      <option value="2">Semester 2</option>
+            <option value="3">Semester 3
+  </option> 
+  <option value="4">Semester 4</option>
+            <option value="5">Semester 5</option>      
+                  <option value="6">Semester 6</option>
+      
+      
+      </option>
+
+    </select>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="card blue" data-year="2024" data-sem="1">
+    <div class="progress-track"><div class="progress-fill" data-width="50%"></div></div>
+    <div class="bottom">
+      <div>
+        <div class="card-title">
+          BSC 1st SEMESTER PYQs MDU ROHTAK – ALL SUBJECTS 
+        </div>
+        <a href="https://www.mdustudy.com/mdu-bsc-question-papers.html#1s" class="action-btn">VIEW PYQ</a>
+      </div>
+      <div class="avatar"></div>
+    </div>
+  </div>
+
+  <div class="card orange" data-year="2024" data-sem="2">
+    <div class="progress-track"><div class="progress-fill" data-width="100%"></div></div>
+    <div class="bottom">
+      <div>
+        <div class="card-title">
+          BSC 2nd SEMESTER PYQs MDU ROHTAK – ALL SUBJECTS 
+        </div>
+        <a href="https://www.mdustudy.com/mdu-bsc-question-papers.html#2s" class="action-btn">VIEW PYQ</a>
+      </div>
+      <div class="avatar"></div>
+    </div>
+  </div>
+
+  <div class="card green" data-year="2023" data-sem="3">
+    <div class="progress-track"><div class="progress-fill" data-width="50%"></div></div>
+    <div class="bottom">
+      <div>
+        <div class="card-title">
+          BSC 3rd SEMESTER PYQs MDU ROHTAK – ALL SUBJECTS 
+        </div>
+        <a href="https://www.mdustudy.com/mdu-bsc-question-papers.html#3s" class="action-btn">VIEW PYQ</a>
+      </div>
+      <div class="avatar"></div>
+    </div>
+  </div>
+
+  <div class="card pink" data-year="2023" data-sem="4">
+    <div class="progress-track"><div class="progress-fill" data-width="100%"></div></div>
+    <div class="bottom">
+      <div>
+        <div class="card-title">
+          BSC 4th SEMESTER PYQs MDU ROHTAK – ALL SUBJECTS 
+        </div>
+        <a href="https://www.mdustudy.com/mdu-bsc-question-papers.html#4s"
+           class="action-btn">VIEW PYQ</a>
+      </div>
+      <div class="avatar"></div>
+    </div>
+    
+  
+       
+    
+
+   
+    
+  </div>
+  
+  
+  
+  
+    <div class="card blue" data-year="2023" data-sem="5">
+    <div class="progress-track"><div class="progress-fill" data-width="50%"></div></div>
+    <div class="bottom">
+      <div>
+        <div class="card-title">
+          BSC 5th SEMESTER PYQs MDU ROHTAK – ALL SUBJECTS 
+        </div>
+        <a href="https://www.mdustudy.com/mdu-bsc-question-papers.html#5s"
+           class="action-btn">VIEW PYQ</a>
+      </div>
+      <div class="avatar"></div>
+    </div>
+    
+  
+   
+
+
+    
+  </div>
+  
+    <div class="card green" data-year="ALL YEARS" data-sem="6">
+    <div class="progress-track"><div class="progress-fill" data-width="100%"></div></div>
+    <div class="bottom">
+      <div>
+        <div class="card-title">
+          BSC 6th SEMESTER PYQs MDU ROHTAK – ALL SUBJECTS 
+        </div>
+        <a href="https://www.mdustudy.com/mdu-bsc-question-papers.html#6s"
+           class="action-btn">VIEW PYQ</a>
+      </div>
+      <div class="avatar"></div>
+    </div>
+    
+  
+       
+    
+
+   
+    
+  </div>
+  
+
+</div>
+
+<script>
+/* Dark mode */
+document.getElementById('toggle').onclick = () =>
+  document.body.classList.toggle('dark');
+
+/* Progress */
+document.querySelectorAll('.progress-fill').forEach(bar => {
+  setTimeout(() => bar.style.width = bar.dataset.width, 300);
+});
+
+/* Filter logic */
+const yearFilter = document.getElementById('yearFilter');
+const semFilter = document.getElementById('semFilter');
+const cards = document.querySelectorAll('.card');
+
+function filterCards() {
+  const year = yearFilter.value;
+  const sem = semFilter.value;
+
+  cards.forEach(card => {
+    const matchYear = year === 'all' || card.dataset.year === year;
+    const matchSem = sem === 'all' || card.dataset.sem === sem;
+    card.style.display = matchYear && matchSem ? 'flex' : 'none';
+  });
+}
+
+yearFilter.onchange = semFilter.onchange = filterCards;
+</script>
+
+<footer>
+  © 2026 MDU ROHTAK HARYANA
+
+  <div class="builder">Built By Agastya Dubey</div>
+
+<div class="socials">
+
+  <!-- LINKEDIN (Brand Blue | Base64 SVG) -->
+  <a class="linkedin"
+     href="https://www.linkedin.com/in/agastya04?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+     target="_blank" aria-label="LinkedIn">
+
+    <img alt="LinkedIn"
+      src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMEI2NkMzIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHBhdGggZD0iTTQuOTggMy41QzQuOTggNC44OCAzLjc5IDYgMi40OSA2QzEuMTkgNiAwIDQuODggMCAzLjVDMCAyLjEyIDEuMTkgMSAyLjQ5IDEgQzMuNzkgMSA0Ljk4IDIuMTIgNC45OCAzLjVaTTAgMjRoNC45OFY3LjQ5SDBWMjRaTTcuNDkgNy40OWg0Ljc4djIuMjVoLjA3Yy42Ni0xLjI1IDIuMjgtMi41NiA0LjY5LTIuNTZjNS4wMiAwIDUuOTUgMy4zIDUuOTUgNy41OHY4LjI0aC00Ljk4di03LjMxYzAtMS43NC0uMDQtMy45OC0yLjQyLTMuOThjLTIuNDMgMC0yLjgxIDEuODktMi44MSAzLjg1VjI0SDcuNDlWNz40OVoiLz48L3N2Zz4=">
+
+    <span class="verified"><i class="fas fa-check"></i></span>
+  </a>
+
+  <!-- INSTAGRAM (OFFICIAL GRADIENT | Base64 SVG) -->
+  <a class="instagram"
+     href="https://www.instagram.com/agastyadubey04?igsh=aWhpdG90a3VoOXVs"
+     target="_blank" aria-label="Instagram">
+
+    <img alt="Instagram"
+      src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDggNDgiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGxpbmVhckdyYWRpZW50IGlkPSJhIiB4MT0iMCUiIHkxPSIxMDAlIiB4Mj0iMTAwJSIgeTI9IjAlIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRkQxRDFFIi8+PHN0b3Agb2Zmc2V0PSI1MCUiIHN0b3AtY29sb3I9IiNDMTM1ODQiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiM0MDU5RkYiLz48L2xpbmVhckdyYWRpZW50PjxwYXRoIGZpbGw9InVybCgjYSkiIGQ9Ik0yNCA0Yy0xMSAwLTIwIDktMjAgMjBzOSAyMCAyMCAyMCAyMC05IDIwLTIwUzM1IDQgMjQgNHptMCAzMmMtNi42IDAtMTItNS40LTEyLTEyczUuNC0xMiAxMi0xMiAxMiA1LjQgMTIgMTItNS40IDEyLTEyIDEyem02LjItMjEuNmExLjQgMS40IDAgMSAxIDAgMi44IDEuNCAxLjQgMCAwIDEgMC0yLjh6TTI0IDE4LjRjLTMuMSAwLTUuNiAyLjUtNS42IDUuNnMyLjUgNS42IDUuNiA1LjYgNS42LTIuNSA1LjYtNS42LTIuNS01LjYtNS42LTUuNnoiLz48L3N2Zz4=">
+
+    <span class="verified"><i class="fas fa-check"></i></span>
+  </a>
+
+</div>
+</footer>
+
+
+</body>
+</html>
